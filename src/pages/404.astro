@@ -1,0 +1,36 @@
+---
+import SeoHead from '../components/SeoHead.astro';
+import { company } from '../content';
+import '../styles/site.css';
+
+const title = `ページが見つかりません｜${company.name}`;
+const description = '指定されたページは見つかりませんでした。株式会社バイオハーモニーのトップページから、特定技能・インドネシア人材の採用支援をご覧ください。';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ef" />
+    <SeoHead title={title} description={description} noindex={true} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="wordmark" href="/">{company.name}</a>
+      </div>
+    </header>
+    <main id="main-content" class="not-found" tabindex="-1">
+      <div class="shell">
+        <p class="intro__label">404</p>
+        <h1>ページが見つかりません</h1>
+        <p>指定されたURLのページはありません。トップページから支援内容、費用、採用のご相談をご覧ください。</p>
+        <p class="not-found__action">
+          <a class="action action--primary" href="/">トップページへ戻る</a>
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

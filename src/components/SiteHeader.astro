@@ -5,7 +5,7 @@ import { company, navigation } from '../content';
 
 <header class="site-header" data-site-header>
   <div class="shell site-header__inner">
-    <a class="wordmark" href="#home">{company.name}</a>
+    <a class="wordmark" href="/">{company.name}</a>
     <nav class="desktop-nav" aria-label="メインナビゲーション">
       {navigation.map(({ href, label }) => (
         <a class={href === '#contact' ? 'action action--primary' : 'desktop-nav__link'} href={href}>{label}</a>

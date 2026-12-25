@@ -4,6 +4,8 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://bio-harmony.pages.dev',
+  trailingSlash: 'always',
   integrations: [
     icon({
       iconDir: 'src',

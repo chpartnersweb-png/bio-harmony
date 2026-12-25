@@ -2,12 +2,14 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ContactLinks from '../components/ContactLinks.astro';
-import { company, feeConditions, fees, industries, navigation, services, steps } from '../content';
+import SeoHead from '../components/SeoHead.astro';
+import { company, faqs, feeConditions, fees, industries, navigation, services, steps } from '../content';
 import '../styles/site.css';
 
-const title = '株式会社バイオハーモニー｜特定技能・インドネシア人材の採用支援';
-const description = '株式会社バイオハーモニーは、インドネシアの特定技能人材の紹介から、入国準備、就労後の生活・定着まで支援します。対象業種はホテル・宿泊業、介護、農業、飲食料品製造業。採用と受入れの費用・流れをご案内します。';
-const footerLinks = navigation.filter(({ href }) => href !== '#contact');
+const footerLinks = [
+  ...navigation.filter(({ href }) => href !== '#contact'),
+  { href: '#faq', label: 'よくある質問' },
+];
 ---
 
 <!doctype html>
@@ -16,13 +18,7 @@ const footerLinks = navigation.filter(({ href }) => href !== '#contact');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f7ef" />
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ja_JP" />
-    <meta property="og:site_name" content={company.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <title>{title}</title>
+    <SeoHead />
   </head>
   <body>
     <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -123,6 +119,18 @@ const footerLinks = navigation.filter(({ href }) => href !== '#contact');
         </div>
       </section>
 
+      <section class="section shell faq" id="faq" aria-labelledby="faq-title" tabindex="-1">
+        <SectionHeading id="faq-title" title="よくある質問" />
+        <div class="faq__list">
+          {faqs.map(({ question, answer }) => (
+            <article class="faq__item">
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <div class="shell closing">
         <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
           <SectionHeading id="contact-title" title="採用のご相談" />
@@ -143,6 +151,8 @@ const footerLinks = navigation.filter(({ href }) => href !== '#contact');
             <div><dt>会社名</dt><dd>{company.name}</dd></div>
             <div><dt>代表者</dt><dd>{company.representative}</dd></div>
             <div><dt>事業内容</dt><dd>特定技能外国人材の紹介・採用支援。登録支援機関として、受入れ・生活・定着を支援します。</dd></div>
+            <div><dt>電話</dt><dd><a href={company.phoneHref}>{company.phone}</a></dd></div>
+            <div><dt>メール</dt><dd><a href={company.emailHref}>{company.email}</a></dd></div>
           </dl>
         </section>
       </div>
@@ -153,7 +163,7 @@ const footerLinks = navigation.filter(({ href }) => href !== '#contact');
         <div class="site-footer__main">
           <div class="site-footer__brand">
             <p class="site-footer__name">{company.name}</p>
-            <p class="site-footer__description">インドネシア人材の採用・定着支援</p>
+            <p class="site-footer__description">特定技能インドネシア人材の採用・定着支援</p>
           </div>
           <nav class="site-footer__nav" aria-label="フッターナビゲーション">
             {footerLinks.map(({ href, label }) => (

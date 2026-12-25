@@ -1,0 +1,134 @@
+---
+import { company, faqs, seo } from '../content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title = seo.title, description = seo.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const siteUrl = new URL('/', Astro.site).href;
+const organizationId = `${siteUrl}#organization`;
+const websiteId = `${siteUrl}#website`;
+const webpageId = `${canonical.href}#webpage`;
+
+const jsonLd = noindex
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': websiteId,
+          url: siteUrl,
+          name: company.name,
+          inLanguage: seo.language,
+          publisher: { '@id': organizationId },
+        },
+        {
+          '@type': ['Organization', 'ProfessionalService'],
+          '@id': organizationId,
+          name: company.name,
+          url: siteUrl,
+          telephone: company.phoneE164,
+          email: company.email,
+          founder: {
+            '@type': 'Person',
+            name: company.representativeName,
+          },
+          areaServed: {
+            '@type': 'Country',
+            name: '日本',
+          },
+          availableLanguage: ['Japanese', 'Indonesian'],
+          description: seo.description,
+          contactPoint: {
+            '@type': 'ContactPoint',
+            telephone: company.phoneE164,
+            email: company.email,
+            contactType: 'customer service',
+            availableLanguage: ['Japanese'],
+            areaServed: 'JP',
+          },
+        },
+        {
+          '@type': 'WebPage',
+          '@id': webpageId,
+          url: canonical.href,
+          name: title,
+          description,
+          inLanguage: seo.language,
+          isPartOf: { '@id': websiteId },
+          about: { '@id': organizationId },
+        },
+        {
+          '@type': 'Service',
+          '@id': `${siteUrl}#service`,
+          name: '特定技能インドネシア人材の紹介・登録支援',
+          serviceType: '特定技能外国人材の紹介・採用支援',
+          provider: { '@id': organizationId },
+          areaServed: {
+            '@type': 'Country',
+            name: '日本',
+          },
+          audience: {
+            '@type': 'BusinessAudience',
+            audienceType: 'ホテル・宿泊業、介護、農業、飲食料品製造業の企業',
+          },
+          description: seo.description,
+          offers: [
+            {
+              '@type': 'Offer',
+              name: '初期費用',
+              price: '250000',
+              priceCurrency: 'JPY',
+              description: '1名あたり。受入人数により変動します。税区分はお問い合わせください。',
+            },
+            {
+              '@type': 'Offer',
+              name: '月額費用',
+              price: '20000',
+              priceCurrency: 'JPY',
+              description: '1名あたり。就労後の生活相談、日本語学習支援、定期面談などを含みます。',
+            },
+          ],
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${siteUrl}#faq`,
+          url: `${siteUrl}#faq`,
+          mainEntity: faqs.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: answer,
+            },
+          })),
+        },
+      ],
+    };
+---
+
+<meta name="description" content={description} />
+<meta name="author" content={company.name} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+{!noindex && <link rel="canonical" href={canonical.href} />}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap.xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={seo.locale} />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonical.href} />}
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+<title>{title}</title>
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
