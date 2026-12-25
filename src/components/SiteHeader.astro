@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+import { company, navigation } from '../content';
+---
+
+<header class="site-header" data-site-header>
+  <div class="shell site-header__inner">
+    <a class="wordmark" href="#home">{company.name}</a>
+    <nav class="desktop-nav" aria-label="メインナビゲーション">
+      {navigation.map(({ href, label }) => (
+        <a class={href === '#contact' ? 'action action--primary' : 'desktop-nav__link'} href={href}>{label}</a>
+      ))}
+    </nav>
+    <details class="mobile-menu" data-mobile-menu>
+      <summary class="mobile-menu__toggle">
+        <span class="mobile-menu__open">メニュー</span>
+        <span class="mobile-menu__close">閉じる</span>
+        <Icon name="lucide:menu" class="mobile-menu__mark mobile-menu__mark--menu" aria-hidden="true" />
+        <Icon name="lucide:x" class="mobile-menu__mark mobile-menu__mark--close" aria-hidden="true" />
+      </summary>
+      <nav class="mobile-menu__nav" aria-label="メインナビゲーション" data-lenis-prevent>
+        {navigation.map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>

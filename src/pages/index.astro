@@ -1,16 +1,175 @@
 ---
+import SiteHeader from '../components/SiteHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { company, feeConditions, fees, industries, navigation, services, steps } from '../content';
+import '../styles/site.css';
+
+const title = '株式会社バイオハーモニー｜特定技能・インドネシア人材の採用支援';
+const description = '株式会社バイオハーモニーは、インドネシアの特定技能人材の紹介から、入国準備、就労後の生活・定着まで支援します。対象業種はホテル・宿泊業、介護、農業、飲食料品製造業。採用と受入れの費用・流れをご案内します。';
+const footerLinks = navigation.filter(({ href }) => href !== '#contact');
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ef" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
+    <SiteHeader />
+
+    <main id="main-content" tabindex="-1">
+      <section class="intro" id="home" aria-labelledby="intro-title" tabindex="-1">
+        <div class="shell">
+          <p class="intro__label">特定技能人材の紹介・登録支援</p>
+          <h1 id="intro-title">
+            <span>インドネシアで人材を探す。</span>
+            <span>日本での就労を支える。</span>
+          </h1>
+          <div class="intro__details">
+            <div class="intro__rule" aria-hidden="true" data-hero-rule></div>
+            <ul class="intro__work" role="list">
+              <li>現地での候補者募集・面接調整</li>
+              <li>来日後の母国語での生活相談・定期面談</li>
+            </ul>
+            <div class="intro__industries">
+              <h2>主な対象業種</h2>
+              <ul role="list">
+                {industries.map((industry) => <li>{industry}</li>)}
+              </ul>
+            </div>
+            <div class="intro__actions">
+              <a class="action action--primary" href="#contact">採用を相談する</a>
+              <a class="action action--secondary" href="#fees">費用を見る</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fees" id="fees" aria-labelledby="fees-title" tabindex="-1">
+        <div class="shell fees__inner">
+          <SectionHeading id="fees-title" title="費用の目安" />
+          <dl class="fees__totals">
+            {fees.map(({ label, amount }) => (
+              <div class="fee">
+                <dt>{label}</dt>
+                <dd class="fee__price">
+                  <strong>{amount}</strong>
+                  <span>／1名</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <dl class="fees__conditions">
+            {feeConditions.map(({ title, details }) => (
+              <div>
+                <dt>{title}</dt>
+                <dd>{details.map((detail) => <p>{detail}</p>)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section class="section shell service" id="service" aria-labelledby="service-title" tabindex="-1">
+        <SectionHeading id="service-title" title="採用・受入れの支援内容" />
+        <div class="service__list">
+          {services.map(({ phase, title, details }) => (
+            <div class="service__stage">
+              <p class="service__phase">{phase}</p>
+              <div class="service__body">
+                <h3>{title}</h3>
+                {details.map((detail) => <p>{detail}</p>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="service__note" id="hospitality" tabindex="-1">
+          <h3>ホテル・旅館の採用支援</h3>
+          <p>接客やレストラン業務など、施設の採用条件に合うインドネシア人材をご提案します。初めての受入れでも、入国準備から就労後までお手伝いします。費用は採用人数と受入条件に応じてご案内します。</p>
+        </div>
+      </section>
+
+      <section class="section process" id="flow" aria-labelledby="flow-title" tabindex="-1">
+        <div class="shell process__inner">
+          <SectionHeading id="flow-title" title="受入れの流れ" />
+          <div>
+            <ol class="process__list" role="list">
+              {steps.map(({ title, description }, index) => (
+                <li class="process__step">
+                  <div class="process__marker" aria-hidden="true">
+                    <span class="process__number">{String(index + 1).padStart(2, '0')}</span>
+                    {index < steps.length - 1 && <span class="process__line" data-flow-line></span>}
+                  </div>
+                  <div class="process__body">
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a class="text-link process__contact" href="#contact">採用の相談先を見る</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell closing">
+        <section class="contact" id="contact" aria-labelledby="contact-title" tabindex="-1">
+          <SectionHeading id="contact-title" title="採用のご相談" />
+          <p class="contact__lead">採用時期が未定でも、担当の{company.contactName}にご相談ください。</p>
+          <div class="contact__guide">
+            <p>分かる範囲で、次の3点をお知らせください。</p>
+            <ul>
+              <li>業種</li>
+              <li>採用予定人数</li>
+              <li>希望時期</li>
+            </ul>
+          </div>
+          <ContactLinks />
+        </section>
+        <section class="company" id="company" aria-labelledby="company-title" tabindex="-1">
+          <SectionHeading id="company-title" title="会社案内" />
+          <dl class="company__facts">
+            <div><dt>会社名</dt><dd>{company.name}</dd></div>
+            <div><dt>代表者</dt><dd>{company.representative}</dd></div>
+            <div><dt>事業内容</dt><dd>特定技能外国人材の紹介・採用支援。登録支援機関として、受入れ・生活・定着を支援します。</dd></div>
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="site-footer__main">
+          <div class="site-footer__brand">
+            <p class="site-footer__name">{company.name}</p>
+            <p class="site-footer__description">インドネシア人材の採用・定着支援</p>
+          </div>
+          <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+            {footerLinks.map(({ href, label }) => (
+              <a href={href}>{label}</a>
+            ))}
+          </nav>
+        </div>
+        <div class="site-footer__bottom">
+          <small>© {company.name}</small>
+          <a class="site-footer__back" href="#home">ページ上部へ</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
+
+<script>
+  import '../scripts/site';
+</script>

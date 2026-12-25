@@ -1,0 +1,21 @@
+---
+import { Icon } from 'astro-icon/components';
+import { company } from '../content';
+---
+
+<div class="contact-links">
+  <a class="action action--primary action--contact" href={company.phoneHref}>
+    <span class="contact-links__body">
+      <span class="contact-links__label">電話で相談する</span>
+      <strong class="contact-links__phone">{company.phone}</strong>
+    </span>
+    <span class="action__symbol" aria-hidden="true"><Icon name="lucide:phone" /></span>
+  </a>
+  <a class="action action--secondary action--contact" href={company.emailHref}>
+    <span class="contact-links__body">
+      <span class="contact-links__label">メールで相談する</span>
+      <strong class="contact-links__email">{company.email}</strong>
+    </span>
+    <span class="action__symbol" aria-hidden="true"><Icon name="lucide:mail" /></span>
+  </a>
+</div>
